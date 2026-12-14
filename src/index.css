@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-navy font-sans text-metal antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Headings default to white (dark environments). Light sections set text-ink. */
+  h1, h2, h3, h4, h5 {
+    @apply font-display text-white;
+  }
+
+  ::selection {
+    background-color: #f36b38;
+    color: #101d2b;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b1420;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f3a4f;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f36b38;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  /* ---- Layout ------------------------------------------------------------ */
+  .container-mie {
+    @apply mx-auto w-full max-w-container px-6 sm:px-8 lg:px-12;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-16;
+  }
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+  .section-pad-lg {
+    @apply py-24 sm:py-32 lg:py-40;
+  }
+
+  /* ---- Editorial labels & rules ----------------------------------------- */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-eyebrow text-orange;
+  }
+  .eyebrow-row {
+    @apply flex items-center gap-3;
+  }
+  .rule {
+    @apply h-px w-10 shrink-0 bg-orange;
+  }
+  .hairline {
+    @apply h-px w-full bg-white/10;
+  }
+  .hairline-ink {
+    @apply h-px w-full bg-ink/15;
+  }
+
+  /* ---- Fluid display type ----------------------------------------------- */
+  .display-hero {
+    @apply font-display font-bold leading-[0.95] tracking-[-0.02em];
+    font-size: clamp(2.75rem, 7vw, 6rem);
+  }
+  .display-xl {
+    @apply font-display font-bold leading-[1.0] tracking-[-0.015em];
+    font-size: clamp(2.15rem, 5vw, 4.25rem);
+  }
+  .display-lg {
+    @apply font-display font-bold leading-[1.05] tracking-[-0.01em];
+    font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+  }
+
+  /* Oversized index numerals used as a design element */
+  .numeral {
+    @apply font-display font-bold leading-none tracking-[-0.03em];
+    font-size: clamp(3rem, 8vw, 7rem);
+  }
+
+  /* ---- Buttons ----------------------------------------------------------- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 bg-orange px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:bg-orange-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-navy;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2.5 border border-white/25 px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:border-orange hover:text-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40;
+  }
+  .btn-outline-ink {
+    @apply inline-flex items-center justify-center gap-2.5 border border-ink/25 px-7 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink transition-all duration-300 hover:border-orange hover:text-orange focus:outline-none;
+  }
+
+  /* ---- Animated-underline link (uses currentColor) ----------------------- */
+  .ulink {
+    @apply relative inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors duration-300;
+  }
+  .ulink::after {
+    content: '';
+    @apply absolute -bottom-1.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-out;
+  }
+  .ulink:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* ---- Underlined form fields (dark) ------------------------------------- */
+  .field-line {
+    @apply w-full appearance-none border-0 border-b border-white/20 bg-transparent px-0 py-3 text-base text-white transition-colors duration-300 placeholder:text-metal/50 focus:border-orange focus:outline-none focus:ring-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Thin technical grid — used very sparingly, low opacity only */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(169, 180, 188, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(169, 180, 188, 0.05) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .marquee-track {
+    @apply flex w-max shrink-0 items-center;
+    animation: marquee 36s linear infinite;
+  }
+  .animate-kenburns {
+    animation: kenburns 14s ease-out forwards;
+  }
+}
+
+/* Keyframes referenced by the custom classes above. Tailwind only emits
+   @keyframes for its own animate-* utilities, so define these explicitly. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
